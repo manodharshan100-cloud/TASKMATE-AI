@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASKMATE AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">TASKMATE <span>AI</span></h2>
+
+        <p class="menu-title">MENU</p>
+        <nav>
+            <a href="#overview" class="active">🏠 Dashboard</a>
+            <a href="#tasks">📋 My Tasks</a>
+            <a href="#schedule">📅 Smart Schedule</a>
+            <a href="#assistant">🤖 AI Assistant</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Powered by AI ✨</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Let's organize your day.</p>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="profile">M</div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    🚪 Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Today's Overview -->
+        <section id="overview">
+            <h2>Today's Overview</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <span>All your tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                    <span>Successfully finished</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <span>Tasks remaining</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Productivity</p>
+                    <h2 id="productivity">0%</h2>
+                    <span>Completion progress</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Task -->
+        <section class="content-section" id="add-task">
+            <h2>➕ Add New Task</h2>
+
+            <form id="taskForm" class="task-form">
+
+                <label>Task Name</label>
+                <input type="text" id="taskTitle"
+                       placeholder="Enter your task..." required>
+
+                <label>Description</label>
+                <textarea id="taskDescription"
+                          placeholder="Enter task details..."></textarea>
+
+                <label>Due Date & Time</label>
+                <input type="datetime-local" id="taskDate">
+
+                <label>Start Time</label>
+                <input type="time" id="taskTime">
+
+                <label>Duration (Minutes)</label>
+                <input type="number" id="taskDuration" value="60" min="1">
+
+                <label>Location</label>
+                <input type="text" id="taskLocation"
+                       placeholder="Enter task location">
+
+                <label>Priority</label>
+                <select id="taskPriority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button type="submit" class="add-btn">
+                    + Add Task
+                </button>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+        </section>
+
+        <!-- Task List -->
+        <section id="tasks" class="content-section">
+            <h2>📋 My Tasks</h2>
+
+            <div id="taskList">
+                <p>Loading tasks...</p>
+            </div>
+        </section>
+
+        <!-- Smart Schedule -->
+        <section id="schedule" class="content-section">
+            <h2>📅 Smart Schedule</h2>
+
+            <div class="schedule-alerts">
+                <h3>⚠️ Schedule Conflict Alerts</h3>
+                <div id="conflictList">
+                    Checking schedule...
+                </div>
+            </div>
+
+            <div class="suggestion-section">
+                <h3>💡 Smart Time Suggestions</h3>
+                <div id="suggestionList">
+                    Loading suggestions...
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Daily Schedule -->
+        <div class="daily-schedule">
+
+            <h2>📅 Smart Daily Schedule</h2>
+
+            <label>Select Date</label>
+            <input type="date" id="scheduleDate">
+
+            <div id="dailyScheduleList">
+                Select a date to view your tasks.
+            </div>
+
+        </div>
+
+        <!-- AI Assistant -->
+        <section id="assistant" class="content-section">
+            <h2>🤖 AI Assistant</h2>
+
+            <div class="ai-card">
+                <div class="ai-icon">✨</div>
+                <h3>Your Personal AI Planner</h3>
+                <p>Let AI analyze your day and suggest the best schedule.</p>
+                <p class="coming-soon">AI Integration – Coming Soon</p>
+            </div>
+        </section>
+
+        <footer>
+            TASKMATE AI © 2026 | Intelligent Personal Scheduler
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
